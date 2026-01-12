@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AZNALLY - Photographer Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Shippori+Mincho:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Serif JP', serif;
+            background-color: #1A1A1A;
+            color: #FFFFFF;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 20px 50px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+        }
+
+        nav ul li a {
+            color: #FFFFFF;
+            text-decoration: none;
+            font-family: 'Shippori Mincho', serif;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: #B8986F;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #B8986F;
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* Section Base Style */
+        section {
+            min-height: 100vh;
+            padding: 100px 50px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Hero Section */
+        #hero {
+            position: relative;
+            background-image: url('https://www.genspark.ai/api/files/s/4xgi4TyZ');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(26, 26, 26, 0.7) 70%);
+            z-index: 1;
+        }
+
+        #hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding-right: 10%;
+        }
+
+        .hero-title {
+            font-family: 'Shippori Mincho', serif;
+            font-size: 70px;
+            font-weight: 800;
+            color: #FFFFFF;
+            letter-spacing: 15px;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.8);
+        }
+
+        .hero-subtitle {
+            background-color: #B8986F;
+            color: #2A2A2A;
+            font-family: 'Shippori Mincho', serif;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 8px;
+            padding: 12px 40px;
+            display: inline-block;
+        }
+
+        /* Table of Contents Section */
+        #toc {
+            background-color: #1A1A1A;
+        }
+
+        .section-title {
+            font-family: 'Shippori Mincho', serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: #B8986F;
+            letter-spacing: 5px;
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .toc-card {
+            background-color: #252525;
+            border: 2px solid #3A3A3A;
+            padding: 60px 40px;
+            text-align: center;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .toc-card:hover {
+            border-color: #B8986F;
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(184, 152, 111, 0.3);
+        }
+
+        .toc-card h3 {
+            font-family: 'Shippori Mincho', serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: #FFFFFF;
+            letter-spacing: 3px;
+            line-height: 1.8;
+        }
+
+        /* Gallery Sections */
+        .gallery-section {
+            background-color: #1A1A1A;
+            padding: 100px 50px;
+        }
+
+        .gallery-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+
+        .gallery-subtitle {
+            font-family: 'Shippori Mincho', serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: #B8986F;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .gallery-description {
+            font-size: 16px;
+            color: #CCCCCC;
+            line-height: 1.8;
+        }
+
+        .gallery-grid {
+            display: grid;
+            gap: 15px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-grid.grid-3x3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .gallery-grid.grid-4x2 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .gallery-grid.grid-3x2 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .gallery-item {
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Contact Section */
+        #contact {
+            background-color: #1A1A1A;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            padding: 100px 80px;
+            align-items: center;
+        }
+
+        .contact-content {
+            text-align: left;
+        }
+
+        .contact-title {
+            font-family: 'Shippori Mincho', serif;
+            font-size: 64px;
+            font-weight: 800;
+            color: #B8986F;
+            letter-spacing: 8px;
+            margin-bottom: 20px;
+        }
+
+        .contact-subtitle {
+            font-size: 20px;
+            color: #CCCCCC;
+            margin-bottom: 50px;
+            font-style: italic;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 18px;
+        }
+
+        .contact-item i {
+            color: #B8986F;
+            font-size: 24px;
+            width: 30px;
+        }
+
+        .contact-item a {
+            color: #FFFFFF;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: #B8986F;
+        }
+
+        .contact-footer {
+            font-size: 12px;
+            color: #888888;
+            letter-spacing: 2px;
+        }
+
+        .contact-image {
+            width: 100%;
+            height: 700px;
+            overflow: hidden;
+        }
+
+        .contact-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            filter: grayscale(100%);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            nav {
+                padding: 15px 30px;
+            }
+
+            nav ul {
+                gap: 25px;
+            }
+
+            nav ul li a {
+                font-size: 12px;
+            }
+
+            section {
+                padding: 80px 30px 30px;
+            }
+
+            .hero-title {
+                font-size: 50px;
+                letter-spacing: 10px;
+            }
+
+            .hero-subtitle {
+                font-size: 14px;
+                letter-spacing: 5px;
+                padding: 10px 30px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .gallery-grid.grid-3x3,
+            .gallery-grid.grid-4x2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            #contact {
+                grid-template-columns: 1fr;
+                gap: 50px;
+                padding: 80px 30px;
+            }
+
+            .contact-title {
+                font-size: 48px;
+            }
+
+            .contact-image {
+                height: 500px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            nav ul li a {
+                font-size: 10px;
+                letter-spacing: 1px;
+            }
+
+            .hero-title {
+                font-size: 36px;
+                letter-spacing: 5px;
+            }
+
+            .hero-subtitle {
+                font-size: 12px;
+                letter-spacing: 3px;
+                padding: 8px 20px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .gallery-subtitle {
+                font-size: 24px;
+            }
+
+            .gallery-grid.grid-3x3,
+            .gallery-grid.grid-4x2,
+            .gallery-grid.grid-3x2 {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item {
+                height: 300px;
+            }
+
+            .contact-title {
+                font-size: 36px;
+            }
+
+            .contact-subtitle {
+                font-size: 16px;
+            }
+
+            .contact-item {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#toc">About</a></li>
+            <li><a href="#brand">Brand</a></li>
+            <li><a href="#hiphop">HipHop</a></li>
+            <li><a href="#travel">Travel</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">AZNALLY</h1>
+            <div class="hero-subtitle">TATSUNARI AZUMA</div>
+        </div>
+    </section>
+
+    <!-- Table of Contents Section -->
+    <section id="toc">
+        <h2 class="section-title">TABLE OF CONTENTS</h2>
+        <div class="toc-grid">
+            <div class="toc-card" onclick="document.querySelector('#brand').scrollIntoView({behavior: 'smooth'})">
+                <h3>01<br>BRAND<br>ADVERTISING</h3>
+            </div>
+            <div class="toc-card" onclick="document.querySelector('#hiphop').scrollIntoView({behavior: 'smooth'})">
+                <h3>02<br>HIPHOP<br>ARTIST PORTRAITS</h3>
+            </div>
+            <div class="toc-card" onclick="document.querySelector('#travel').scrollIntoView({behavior: 'smooth'})">
+                <h3>03<br>TRAVEL<br>PHOTOGRAPHY</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Section -->
+    <section id="brand" class="gallery-section">
+        <div class="gallery-header">
+            <h2 class="gallery-subtitle">01 BRAND - ブランド広告</h2>
+            <p class="gallery-description">NO SOCKSなどのブランド広告撮影。商業写真のクリエイティブな側面を表現。</p>
+        </div>
+        <div class="gallery-grid grid-3x3">
+            <div class="gallery-item"><img src="https://via.placeholder.com/500x500/2A2A2A/B8986F?text=BRAND+01" alt="Brand Photo 1"></div>
+            <div class="gallery-item"><img src="https://via.placeholder.com/500x500/2A2A2A/B8986F?text=BRAND+02" alt="Brand Photo 2"></div>
+            <div class="gallery-item"><img src="https://via.placeholder.com/500x500/2A2A2A/B8986F?text=BRAND+03" alt="Brand Photo 3"></div>
+            <div class="gallery-item"><img src="https://via.placeholder.com/500x500/2A2A2A/B8986F?text=BRAND+04" alt="Brand Photo 4"></div>
+            <div class="gallery-item"><img src="https://via.placeholder.com/500x500/2A2A2A/B8986F?text=BRAND+05" alt="Brand Photo 5"></div>
+            <div class="gallery-item"><img src="https://via.placeholder.com/500x500/2A2A2A/B8986F?text=BRAND+06" alt="Brand Photo 6"></div>
+            <div class="gallery-item"><img src="https://via.placeholder.com/500x500/2A2A2A/B8986F?text=BRAND+07" alt="Brand Photo 7"></div>
+            <div class="gallery-item"><img src="https://via.placeholder.com/500x500/2A2A2A/B8986F?text=BRAND+08" alt="Brand Photo 8"></div>
+            <div class="gallery-item"><img src="https://via.placeholder.com/500x500/2A2A2A/B8986F?text=BRAND+09" alt="Brand Photo 9"></div>
+        </div>
+    </section>
+
+    <!-- HipHop Section -->
+    <section id="hiphop" class="gallery-section">
+        <div class="gallery-header">
+            <h2 class="gallery-subtitle">02 HIPHOP - アーティストポートレート</h2>
+            <p class="gallery-description">唾奇、13ELL、LUNV LOYAL、MaisonDeなどのHIPHOPアーティストを撮影。音楽と個性の可視化。</p>
+        </div>
+        <div class="gallery-grid grid-4x2">
+            <div class="gallery-item"><img src="https://via.placeholder.com/400x400/2A2A2A/B8986F?text=HIPHOP+01" alt="HipHop Photo 1"></div>
+            <div class="gallery-item"><img src="https://via.placeholder.com/400x400/2A2A2A/B8986F?text=HIPHOP+02" alt="HipHop Photo 2"></div>
+            <div class="gallery-item"><img src="https://via.placeholder.com/400x400/2A2A2A/B8986F?text=HIPHOP+03" alt="HipHop Photo 3"></div>
+            <div class="gallery-item"><img src="https://via.placeholder.com/400x400/2A2A2A/B8986F?text=HIPHOP+04" alt="HipHop Photo 4"></div>
+            <div class="gallery-item"><img src="https://via.placeholder.com/400x400/2A2A2A/B8986F?text=HIPHOP+05" alt="HipHop Photo 5"></div>
+            <div class="gallery-item"><img src="https://via.placeholder.com/400x400/2A2A2A/B8986F?text=HIPHOP+06" alt="HipHop Photo 6"></div>
+            <div class="gallery-item"><img src="https://via.placeholder.com/400x400/2A2A2A/B8986F?text=HIPHOP+07" alt="HipHop Photo 7"></div>
+            <div class="gallery-item"><img src="https://via.placeholder.com/400x400/2A2A2A/B8986F?text=HIPHOP+08" alt="HipHop Photo 8"></div>
+        </div>
+    </section>
+
+    <!-- Travel Section -->
+    <section id="travel" class="gallery-section">
+        <div class="gallery-header">
+            <h2 class="gallery-subtitle">03 TRAVEL - 旅行写真</h2>
+            <p class="gallery-description">アメリカ、ベトナム、インド、フィリピンなど世界各地を旅して出会った風景、人々、文化の瞬間を切り取ります。</p>
+        </div>
+        <div class="gallery-grid grid-3x2">
+            <div class="gallery-item"><img src="https://www.genspark.ai/api/files/s/wrRE3Ohr" alt="USA Sunset Parking"></div>
+            <div class="gallery-item"><img src="https://www.genspark.ai/api/files/s/UQWxFuy0" alt="USA Graffiti Taxi"></div>
+            <div class="gallery-item"><img src="https://www.genspark.ai/api/files/s/s3DMVxTq" alt="Vietnam Hoi An"></div>
+            <div class="gallery-item"><img src="https://www.genspark.ai/api/files/s/6paZRuyo" alt="India Riverside"></div>
+            <div class="gallery-item"><img src="https://via.placeholder.com/600x400/2A2A2A/B8986F?text=Philippines+Manila" alt="Philippines Manila Girls"></div>
+            <div class="gallery-item"><img src="https://www.genspark.ai/api/files/s/UQVO0CA2" alt="India Shop Interior"></div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="contact-content">
+            <h2 class="contact-title">CONTACT</h2>
+            <p class="contact-subtitle">Get in touch for collaboration</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <a href="/cdn-cgi/l/email-protection#2342594e42474650501317171163444e424a4f0d404c4e"><span class="__cf_email__" data-cfemail="6f0e15020e0b0a1c1c5f5b5b5d2f08020e0603410c0002">[email&#160;protected]</span></a>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-instagram"></i>
+                    <a href="https://instagram.com/aznally_dca" target="_blank">@aznally_dca</a>
+                </div>
+            </div>
+            <p class="contact-footer">© 2026 AZNALLY PHOTOGRAPHY. ALL RIGHTS RESERVED.</p>
+        </div>
+        <div class="contact-image">
+            <img src="https://www.genspark.ai/api/files/s/cDBi1SPN" alt="Photographer Portrait">
+        </div>
+    </section>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
+</html>
